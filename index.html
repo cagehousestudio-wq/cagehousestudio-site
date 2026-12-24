@@ -1128,6 +1128,18 @@
       .mark-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .mark-wall .mark-tile:last-child { grid-column: span 2; }
     }
+    .real-mark {
+      width: min(56%, 185px);
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 12px 26px rgba(0, 0, 0, 0.55));
+      transition: transform .3s ease, filter .28s ease;
+    }
+    .contrast-stage:hover .real-mark { transform: scale(1.04); }
+    .contrast-stage.mode-light .real-mark { filter: brightness(0); }
+    .contrast-stage.mode-accent .real-mark { filter: brightness(0) invert(1); }
+    html[data-theme="lime"] .contrast-stage.mode-accent .real-mark { filter: brightness(0); }
   </style>
 </head>
 <body>
